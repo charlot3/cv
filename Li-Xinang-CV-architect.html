@@ -175,10 +175,19 @@
   }
 
   @media print {
-    @page { size: Letter; margin: .55in; }
-    body { background: #fff; font-size: 10.2pt; }
+    @page { size: Letter; margin: 0; }
+    html, body { width: 8.5in; margin: 0; }
+    body { background: #fff; font-size: 10pt; }
     .tools { display: none; }
-    .sheet { width: auto; margin: 0; padding: 0; box-shadow: none; }
+    .sheet { width: 8.5in; max-width: 8.5in; margin: 0; padding: .55in .6in; box-shadow: none; }
+    .resume-header { gap: 18px; }
+    .contact { font-size: 13.5px; white-space: normal; }
+    .timeline { table-layout: fixed; }
+    .timeline .period { width: 17%; }
+    .timeline .who { width: 30%; }
+    .timeline .what { width: 53%; }
+    .case-head { gap: 12px; }
+    .case-head .when { white-space: normal; text-align: right; }
     .case, .timeline tr { break-inside: avoid; }
   }
 </style>
@@ -187,7 +196,7 @@
   <div class="tools">
     <a class="download" href="index.html">Standard CV</a>
     <a class="download" href="Li-Xinang-CV-highlighted.html">Highlighted CV</a>
-    <a class="download" href="Li-Xinang-CV.pdf">PDF</a>
+    <a class="download" href="Li-Xinang-CV-architect.pdf">PDF</a>
   </div>
 
   <main class="sheet" aria-label="Li Xinang — Architect CV">

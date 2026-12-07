@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Li Xinang — Architect CV</title>
+<style>
+  :root {
+    --ink: #111;
+    --muted: #444;
+    --faint: #666;
+    --rule: #111;
+    --paper: #fff;
+    --page-bg: #ececec;
+    --accent: #1f3b57;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--page-bg);
+    color: var(--ink);
+    font-family: "Times New Roman", Times, Georgia, serif;
+    font-size: 16px;
+    line-height: 1.4;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  .tools {
+    width: min(880px, calc(100% - 32px));
+    margin: 22px auto 10px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+    font-family: Arial, Helvetica, sans-serif;
+  }
+
+  .download {
+    font-size: 12.5px;
+    line-height: 1;
+    color: #333;
+    background: rgba(255, 255, 255, .82);
+    border: 1px solid #c9c9c9;
+    border-radius: 999px;
+    padding: 7px 11px;
+    text-decoration: none;
+  }
+  .download:hover { background: #fff; border-color: #a9a9a9; }
+
+  .sheet {
+    width: min(880px, calc(100% - 32px));
+    margin: 0 auto 48px;
+    background: var(--paper);
+    padding: 52px 62px 56px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, .18), 0 14px 34px rgba(0, 0, 0, .08);
+  }
+
+  .resume-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 32px;
+  }
+
+  .resume-header h1 {
+    margin: 0;
+    font-size: 31px;
+    font-weight: 400;
+    line-height: 1.06;
+    letter-spacing: .1px;
+  }
+
+  .role-line {
+    margin: 4px 0 0;
+    font-size: 14.5px;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  .location { margin: 6px 0 0; font-size: 15.5px; line-height: 1.25; }
+
+  .contact { margin: 6px 0 0; font-size: 14.5px; text-align: right; line-height: 1.45; }
+  .contact a { color: inherit; text-decoration: none; }
+  .contact a:hover { text-decoration: underline; }
+
+  section { margin-top: 21px; }
+  section:first-of-type { margin-top: 24px; }
+
+  h2 {
+    margin: 0 0 8px;
+    padding-bottom: 4px;
+    border-bottom: 1.2px solid var(--rule);
+    font-size: 13.5px;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+  }
+
+  ul { margin: 3px 0 0; padding-left: 19px; list-style: none; }
+  li { position: relative; margin: 2.5px 0; line-height: 1.4; }
+  li::before { content: "•"; position: absolute; left: -16px; top: 0; }
+  p { margin: 4px 0 0; line-height: 1.4; }
+  strong { font-weight: 700; }
+
+  /* Roles & projects table */
+  .timeline { width: 100%; border-collapse: collapse; margin-top: 5px; }
+  .timeline td { vertical-align: top; padding: 5px 0; border-bottom: 1px solid #e4e4e4; }
+  .timeline tr:last-child td { border-bottom: 0; }
+  .timeline .period { width: 96px; white-space: nowrap; font-size: 14.5px; font-variant-numeric: tabular-nums; }
+  .timeline .who { width: 200px; padding-right: 14px; font-size: 14.5px; }
+  .timeline .who strong { display: block; }
+  .timeline .where { display: block; font-size: 13px; font-style: italic; color: var(--faint); }
+  .timeline .what { font-size: 14.5px; }
+
+  /* Architecture case studies */
+  .case {
+    margin-top: 14px;
+    padding-left: 12px;
+    border-left: 2px solid #1a1a1a;
+  }
+  .case:first-of-type { margin-top: 8px; }
+  .case-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 20px;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.25;
+  }
+  .case-head .when { font-size: 14px; font-weight: 400; white-space: nowrap; }
+  .case-sub {
+    margin: 1px 0 3px;
+    font-size: 13.5px;
+    font-style: italic;
+    color: var(--muted);
+  }
+  .case ul { margin-top: 3px; }
+  .case li { margin: 3px 0; }
+  .label {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .07em;
+    text-transform: uppercase;
+    color: #555;
+    margin-right: 5px;
+  }
+
+  /* Competencies */
+  .competencies { columns: 2; column-gap: 28px; margin-top: 5px; }
+  .competencies li { break-inside: avoid; margin: 2px 0; font-size: 14.5px; }
+
+  .note {
+    margin-top: 6px;
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .placeholder {
+    color: #7d6418;
+    font-style: italic;
+    border-bottom: 1px dashed #c9b458;
+    padding: 0 1px;
+  }
+
+  @media (max-width: 700px) {
+    body { font-size: 15px; }
+    .tools { margin-top: 14px; }
+    .sheet { padding: 34px 22px 40px; margin-bottom: 28px; }
+    .resume-header { display: block; }
+    .contact { text-align: left; margin-top: 8px; }
+    .timeline .period, .timeline .who { display: block; width: auto; }
+    .timeline .who { padding-right: 0; margin-top: 2px; }
+    .competencies { columns: 1; }
+    .case-head { display: block; }
+    .case-head .when { display: block; }
+  }
+
+  @media print {
+    @page { size: Letter; margin: .55in; }
+    body { background: #fff; font-size: 10.2pt; }
+    .tools { display: none; }
+    .sheet { width: auto; margin: 0; padding: 0; box-shadow: none; }
+    .case, .timeline tr { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+  <div class="tools">
+    <a class="download" href="index.html">Standard CV</a>
+    <a class="download" href="Li-Xinang-CV-highlighted.html">Highlighted CV</a>
+    <a class="download" href="Li-Xinang-CV.pdf">PDF</a>
+  </div>
+
+  <main class="sheet" aria-label="Li Xinang — Architect CV">
+    <header class="resume-header">
+      <div>
+        <h1>Li Xinang</h1>
+        <p class="role-line">Backend &amp; Systems Architect</p>
+        <p class="location">Tokyo, Japan</p>
+      </div>
+      <p class="contact">
+        <a href="mailto:lixinang1997@gmail.com">lixinang1997@gmail.com</a><br>
+        <a href="https://github.com/charlot3">github.com/charlot3</a>
+      </p>
+    </header>
+
+    <section>
+      <h2>Summary</h2>
+      <p>Backend and systems architect with 7+ years designing distributed systems at Mercari, ROMS, PayPay, LINE, and Money Forward. I own the architecture end to end: frame the critical issue, choose the trade-off, write the design doc, sequence the migration, and stay through rollout. Recent work: a campaign platform for 4M+ discounted items, a Lambda-based serverless micro-gateway, and a cache consolidation that cut spend by 53%.</p>
+    </section>
+
+    <section>
+      <h2>Roles &amp; Projects</h2>
+      <table class="timeline">
+        <tr>
+          <td class="period">2024 – Present</td>
+          <td class="who"><strong>Mercari</strong><span class="where">Senior Software Engineer · Tokyo</span></td>
+          <td class="what">Architecture owner for the campaign/time-sale platform, the shared cache platform, and the category read path; 449 merged PRs across 29 services in 2026 (3rd of 87 committers).</td>
+        </tr>
+        <tr>
+          <td class="period">2023 – 2024</td>
+          <td class="who"><strong>ROMS</strong><span class="where">Senior Software Engineer / Technical Lead · Tokyo</span></td>
+          <td class="what">Rebuilt the micro-gateway as an event-driven serverless system on AWS Lambda, connecting customer applications to warehouse hardware; thousands of daily events.</td>
+        </tr>
+        <tr>
+          <td class="period">2023</td>
+          <td class="who"><strong>PayPay (Yahoo Group)</strong><span class="where">Backend Engineer · Tokyo</span></td>
+          <td class="what">Accounting-platform reliability: CI/CD and integration-test redesign cut failed deployments by 40%.</td>
+        </tr>
+        <tr>
+          <td class="period">2022 – 2023</td>
+          <td class="who"><strong>LINE (Yahoo Group)</strong><span class="where">Backend Engineer · Tokyo</span></td>
+          <td class="what">High-traffic REST APIs for LINE Bank gateway systems; test coverage 40% → 90%; mock servers cut external API cost by 30%.</td>
+        </tr>
+        <tr>
+          <td class="period">2020 – 2022</td>
+          <td class="who"><strong>Money Forward</strong><span class="where">Backend Engineer · Tokyo</span></td>
+          <td class="what">Financial aggregation with 50+ banks; migrated accounting services from Rails to Spring Boot for 2× throughput.</td>
+        </tr>
+        <tr>
+          <td class="period">2019 – 2020</td>
+          <td class="who"><strong>JILIGUALA</strong><span class="where">Software Engineer · Shanghai</span></td>
+          <td class="what">Backend and tooling for a cross-platform education game used by millions of users.</td>
+        </tr>
+      </table>
+    </section>
+
+    <section>
+      <h2>Selected Architecture Case Studies</h2>
+
+      <article class="case">
+        <div class="case-head">
+          <span>Mercari — Campaign &amp; Time-Sale Platform</span>
+          <span class="when">2024 – Present</span>
+        </div>
+        <p class="case-sub">Architecture owner · Go/GCP marketplace backend · campaigns of 4M+ discounted items</p>
+        <ul>
+          <li><span class="label">Critical issue</span>A campaign can put 4M+ discounted items live at once. Activating them in a single shot concentrates the write burst on shared pricing and inventory paths, risks partial activation and duplicate processing, and gives operators no safe way to rerun a campaign.</li>
+          <li><span class="label">Architecture</span>Replaced mass activation with a batched start path — 300 items every 15 minutes — to bound concurrency and smooth the write rate while the campaign still goes live on schedule. Modeled activation as an idempotent, resumable transition so retries and operator reruns converge instead of double-applying. Consolidated campaign bulk operations into one CSV pipeline, built with three engineers, behind a single validation and ingest path.</li>
+          <li><span class="label">Validation</span>Stress-tested the batched path to 2.5× the previous throughput before cutover; rolled out campaign by campaign with a defined rollback path.</li>
+          <li><span class="label">Outcome</span>Campaigns of 4M+ discounted items run on the batched path; 2.5× stress-test throughput; one bulk pipeline instead of per-campaign handling.</li>
+        </ul>
+      </article>
+
+      <article class="case">
+        <div class="case-head">
+          <span>ROMS — Serverless Micro-Gateway Rebuild</span>
+          <span class="when">2023 – 2024</span>
+        </div>
+        <p class="case-sub">Technical lead / architect · AWS Lambda · customer applications ↔ warehouse hardware</p>
+        <ul>
+          <li><span class="label">Critical issue</span>The micro-gateway connected customer applications to warehouse hardware systems. It had to absorb thousands of daily events without a server fleet to operate, and the MVP timeline was measured in months.</li>
+          <li><span class="label">Architecture</span>Rebuilt the gateway as an event-driven serverless system on AWS Lambda. Defined the service boundaries, event contracts, and specifications; designed for per-event isolation, retries and duplicate delivery, cold-start and concurrency limits, and per-event observability and cost.</li>
+          <li><span class="label">Leadership</span>Technical lead for the platform; delivered the MVP and internal tools with a small team, then used the same architecture to cut time-to-demo from months to weeks.</li>
+          <li><span class="label">Outcome</span>Thousands of daily events handled on Lambda; serverless operation replaced the always-on service; time-to-demo reduced from months to weeks.</li>
+        </ul>
+      </article>
+
+      <article class="case">
+        <div class="case-head">
+          <span>Mercari — Cache Platform Consolidation</span>
+          <span class="when">2025 – 2026</span>
+        </div>
+        <p class="case-sub">Architect · 21 Redis instances → 6 shared HA Valkey clusters · 18 services migrated</p>
+        <ul>
+          <li><span class="label">Critical issue</span>21 over-provisioned Redis instances with 60% of memory idle, uneven HA, per-service clients, and cache spend no one could attribute.</li>
+          <li><span class="label">Architecture</span>Consolidated onto 6 shared HA Valkey clusters with IAM auth and migrated one service at a time. Rewrote the shared Go client on valkey-go — multiplexing and client-side caching — and moved 18 services onto it, keeping a v1 control group for measurement.</li>
+          <li><span class="label">Outcome</span>Net cache spend fell 53%; on the three measured services, connections fell 29–59% and churn 65–77% versus the v1 control.</li>
+        </ul>
+      </article>
+
+      <article class="case">
+        <div class="case-head">
+          <span>Mercari — Category Read Path</span>
+          <span class="when">2024 – 2025</span>
+        </div>
+        <p class="case-sub">Architect · shared in-memory index · coupon and product services</p>
+        <ul>
+          <li><span class="label">Critical issue</span>Category-tree lookups and a licensed-category check sat on every request path and drove most of the service's SQL.</li>
+          <li><span class="label">Architecture</span>Built an in-memory category-tree index reused by the coupon and product services, and cached the licensed-category check behind 87% of the service's SQL.</li>
+          <li><span class="label">Outcome</span>SQL per request down nearly 80%.</li>
+        </ul>
+      </article>
+
+      <p class="note">Also: led the backend domain move of seller storefront pages to the main marketplace domain for SEO (2 design docs, 10 planned tasks, 8 delegated, a review RPC and 4 list RPCs), and owned the refurbished-listings backend (design doc, 10 delegated tasks, +125 categories) through a staged launch.</p>
+    </section>
+
+    <section>
+      <h2>Core Architecture Competencies</h2>
+      <ul class="competencies">
+        <li>System design, design docs, and architecture decision records</li>
+        <li>Distributed systems and event-driven architecture</li>
+        <li>Serverless architecture on AWS Lambda</li>
+        <li>Migration strategy and phased, reversible cutovers</li>
+        <li>Caching and read-path optimization (Redis, Valkey, in-memory indexes)</li>
+        <li>Idempotency, retries, duplicate delivery, and failure-mode analysis</li>
+        <li>Capacity planning, stress testing, and rollout/rollback design</li>
+        <li>Cross-team technical leadership, task decomposition, and delegation</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Education, Certifications &amp; Publications</h2>
+      <ul>
+        <li><strong>B.Eng, Software Engineering</strong> — East China Normal University, Shanghai (2015 – 2019).</li>
+        <li><strong>Certifications</strong> — <span class="placeholder">add current cloud/architecture certifications</span></li>
+        <li><strong>Publications</strong> — internal design docs and architecture decision records at Mercari and ROMS; no public publications.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Work Samples &amp; Portfolio</h2>
+      <ul>
+        <li>This resume is the portfolio summary. Public repositories: <a href="https://github.com/charlot3">github.com/charlot3</a>.</li>
+        <li>Architecture design docs, decision records, and migration runbooks from Mercari and ROMS are internal; I can walk through them in an interview.</li>
+        <li>Reference architecture topics: campaign activation batching, Lambda event contracts and retry semantics, shared-cache client design and cutover sequencing.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Languages</h2>
+      <p>English (TOEIC 940) · Japanese (JLPT N1) · Chinese (native)</p>
+    </section>
+  </main>
+</body>
+</html>
